@@ -46,6 +46,20 @@ around O — three of them are exactly the inner tips E, B, C — and every
 circle passes through O, so each dashed spoke from a centre to O is a
 radius, r = 180 in the canonical figure.
 
+## Four in the six joined circles
+
+![The four pinwheel double-trefoils in the six joined circles](images/four-in-six-circles.png)
+
+Counting distinct placements inside the fixed six circles, there are
+exactly **four** Chip's pinwheel double-trefoils. The centre is forced:
+the figure uses six distinct circles, so drawn from these circles it must
+use all of them, and their centres form a hexagon centred at O. The figure
+is then determined by its handedness (clockwise or counterclockwise) and a
+rotation φ modulo 120°; its circle-centres at angles φ, φ+60°, … must
+coincide with the hexagon's centres at multiples of 60°, so φ = 0° or 60°.
+Hence 2 handednesses × 2 rotations = 4: two on one outer trefoil, and the
+same pair rotated 60° on the other outer trefoil the circles contain.
+
 ## Exactly two on a given trefoil
 
 On a given outer trefoil there are exactly two Chip's pinwheel
