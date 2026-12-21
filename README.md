@@ -8,6 +8,18 @@ coined, not an established mathematical term; no prior use of the name or
 published definition of this construction was found at the time of writing.
 References to earlier appearances are very welcome — please open an issue.
 
+## Background: reinventing the wheel
+
+This started while I was waiting for a meeting to begin. I hand-drew a
+shape and started wondering whether such a thing already existed, so I
+defined the requirements precisely and asked Muse to draw it. Muse drew it,
+refined the shape with me step by step, and searched for any existing
+documentation of this type of shape — but found none. So I gave the finding
+a name, Chip's pinwheel double-trefoil, and published it here in the hope of
+discovering whether the same research has been done before. If you know of
+earlier work on this construction, please open an issue; I would genuinely
+like to know.
+
 ## The construction
 
 Take an outer trefoil made of circular arcs, with its three tips at distance
