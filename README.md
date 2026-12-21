@@ -35,6 +35,17 @@ happens:
 
 The figure has 120° rotational symmetry about O and no mirror symmetry.
 
+## All the circles
+
+![All circles in dotted lines, each radius 180](images/all-circles-dotted.png)
+
+Drawing the full circle behind every arc (dotted) shows there are only
+**six distinct circles**, not nine: the three inner arcs lie on the same
+circles as the three shared arcs. The six centres sit on a regular hexagon
+around O — three of them are exactly the inner tips E, B, C — and every
+circle passes through O, so each dashed spoke from a centre to O is a
+radius, r = 180 in the canonical figure.
+
 ## Exactly two on a given trefoil
 
 On a given outer trefoil there are exactly two Chip's pinwheel
