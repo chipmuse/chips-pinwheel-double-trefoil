@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chip's pinwheel double-trefoil — interactive 3D solid trefoil</title>
+<style>
+ body{font-family:system-ui,sans-serif;margin:0;padding:16px;background:#fff;color:#222}
+ h1{font-size:19px;margin:0 0 4px} p{margin:0 0 10px;color:#555;font-size:14px}
+ #wrap{max-width:860px;margin:0 auto}
+ canvas{width:100%;height:auto;display:block;background:#fdfdfd;border:1px solid #ddd;border-radius:10px;touch-action:none;cursor:grab}
+ canvas:active{cursor:grabbing}
+ .row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:10px 0;font-size:14px}
+ button{font-size:14px;padding:6px 12px;border-radius:8px;border:1px solid #bbb;background:#f6f6f6;cursor:pointer}
+</style></head><body><div id="wrap">
+<h1>Chip's pinwheel double-trefoil — 3D balls, 3-leaf version</h1>
+<p>Drag to rotate, scroll or pinch to zoom. Blue: 3 outer solid leaves (tips √3·180). Red: 3 inner solid leaves (tips 180). Black: shared semicircles. Every sphere radius 180, 6 distinct spheres.</p>
+<canvas id="cv" width="860" height="640"></canvas>
+<div class="row">
+ <button id="flip">Flip handedness</button>
+ <button id="reset">Reset view</button>
+ <label><input type="checkbox" id="spin" checked> Auto-rotate</label>
+ <label><input type="checkbox" id="spheres"> Show the 6 spheres</label>
+ <label><input type="checkbox" id="inner" checked> Inner leaves</label>
+</div>
+</div>
+<script>
+const R=180, SQ3=Math.sqrt(3);
+let handed=1, yaw=-0.9, pitch=0.42, zoom=1.0, dragging=false, lx=0, ly=0;
+const cv=document.getElementById('cv'), ctx=cv.getContext('2d');
+function add(a,b){return [a[0]+b[0],a[1]+b[1],a[2]+b[2]]}
+function sub(a,b){return [a[0]-b[0],a[1]-b[1],a[2]-b[2]]}
+function mul(a,s){return [a[0]*s,a[1]*s,a[2]*s]}
+function dot(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2]}
+function cross(a,b){return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]}
+function norm(a){const l=Math.hypot(...a);return mul(a,1/l)}
+function capFaces(c,axis,cosA,color){
+  const a=norm(axis), tmp=Math.abs(a[0])<0.9?[1,0,0]:[0,1,0];
+  const e1=norm(cross(a,tmp)), e2=cross(a,e1), alpha=Math.acos(cosA);
+  const nth=16,nph=30,pts=[];
+  for(let i=0;i<=nth;i++){const th=alpha*i/nth,row=[];
+    for(let j=0;j<nph;j++){const ph=2*Math.PI*j/nph;
+      const d=add(mul(a,Math.cos(th)),mul(add(mul(e1,Math.cos(ph)),mul(e2,Math.sin(ph))),Math.sin(th)));
+      row.push(add(c,mul(d,R)));}
+    pts.push(row);}
+  const faces=[];
+  for(let i=0;i<nth;i++)for(let j=0;j<nph;j++)
+    faces.push({p:[pts[i][j],pts[i][(j+1)%nph],pts[i+1][(j+1)%nph],pts[i+1][j]],color});
+  return faces;
+}
+function arcPts(c,p,q){
+  const a=norm(sub(p,c)),b=norm(sub(q,c)),ang=Math.acos(Math.max(-1,Math.min(1,dot(a,b)))),out=[];
+  for(let i=0;i<=40;i++){const t=i/40;
+    out.push(add(c,mul(add(mul(a,Math.sin((1-t)*ang)),mul(b,Math.sin(t*ang))),R/Math.sin(ang))));}
+  return out;
+}
+function build(){
+  const pairs=[];
+  for(let k=0;k<3;k++){const ang=(90+120*k)*Math.PI/180;
+    pairs.push([[Math.cos(ang),Math.sin(ang),0],mul([-Math.sin(ang),Math.cos(ang),0],handed)]);}
+  let faces=[],arcs=[],centers=[],seen=new Set();
+  for(const [u,v] of pairs){
+    const T=mul(u,SQ3*R),S=mul(v,R),O=[0,0,0];
+    const Cs=mul(add(T,S),0.5);
+    const Co=sub(mul(u,SQ3*R/2),mul(v,R/2));
+    const Ci=add(mul(u,-SQ3*R/2),mul(v,R/2));
+    for(const c of [Cs,Co,Ci]){const k=c.map(x=>x.toFixed(3)).join(',');
+      if(!seen.has(k)){seen.add(k);centers.push(c);}}
+    faces=faces.concat(capFaces(Cs,sub(Co,Cs),0.5,'37,86,200'));
+    faces=faces.concat(capFaces(Co,sub(Cs,Co),0.5,'37,86,200'));
+    if(document.getElementById('inner').checked){
+      faces=faces.concat(capFaces(Cs,sub(Ci,Cs),SQ3/2,'200,42,42'));
+      faces=faces.concat(capFaces(Ci,sub(Cs,Ci),SQ3/2,'200,42,42'));
+    }
+    arcs.push(arcPts(Cs,T,O).concat(arcPts(Cs,O,S)));
+  }
+  return {faces,arcs,centers};
+}
+function rot(p){
+  const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+  let x=cy*p[0]+sy*p[2], z=-sy*p[0]+cy*p[2], y=p[1];
+  let y2=cp*y-sp*z, z2=sp*y+cp*z;
+  return [x,y2,z2];
+}
+function proj(p){
+  const s=zoom*0.92, cx=cv.width/2, cyy=cv.height/2;
+  return [cx+p[0]*s, cyy-p[1]*s, p[2]];
+}
+function draw(){
+  const {faces,arcs,centers}=build();
+  ctx.clearRect(0,0,cv.width,cv.height);
+  if(document.getElementById('spheres').checked){
+    ctx.strokeStyle='rgba(120,120,120,0.35)';ctx.lineWidth=0.7;
+    for(const c of centers){
+      for(const [e1,e2] of [[[1,0,0],[0,1,0]],[[1,0,0],[0,0,1]],[[0,1,0],[0,0,1]]]){
+        ctx.beginPath();
+        for(let i=0;i<=72;i++){const t=2*Math.PI*i/72;
+          const p=proj(rot(add(c,mul(add(mul(e1,Math.cos(t)),mul(e2,Math.sin(t))),R))));
+          i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);}
+        ctx.stroke();
+      }
+    }
+  }
+  const rf=faces.map(f=>{const rp=f.p.map(rot);
+    return {rp,color:f.color,z:rp.reduce((s,p)=>s+p[2],0)/rp.length};});
+  rf.sort((a,b)=>a.z-b.z);
+  for(const f of rf){
+    ctx.beginPath();
+    f.rp.forEach((p,i)=>{const q=proj(p);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);});
+    ctx.closePath();
+    ctx.fillStyle=`rgba(${f.color},0.34)`;ctx.fill();
+  }
+  ctx.strokeStyle='rgba(10,10,10,0.85)';ctx.lineWidth=1.7;
+  for(const arc of arcs){ctx.beginPath();
+    arc.forEach((p,i)=>{const q=proj(rot(p));i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);});
+    ctx.stroke();}
+  const o=proj([0,0,0]);ctx.fillStyle='#c82a2a';
+  ctx.beginPath();ctx.arc(o[0],o[1],4,0,7);ctx.fill();
+}
+cv.addEventListener('pointerdown',e=>{dragging=true;lx=e.clientX;ly=e.clientY;cv.setPointerCapture(e.pointerId);});
+cv.addEventListener('pointermove',e=>{if(!dragging)return;
+  yaw+=(e.clientX-lx)*0.008;pitch+=(e.clientY-ly)*0.008;
+  pitch=Math.max(-1.5,Math.min(1.5,pitch));lx=e.clientX;ly=e.clientY;draw();});
+cv.addEventListener('pointerup',()=>dragging=false);
+cv.addEventListener('wheel',e=>{e.preventDefault();
+  zoom=Math.max(0.4,Math.min(2.6,zoom*(e.deltaY<0?1.08:0.93)));draw();},{passive:false});
+document.getElementById('flip').onclick=()=>{handed*=-1;draw();};
+document.getElementById('reset').onclick=()=>{yaw=-0.9;pitch=0.42;zoom=1;draw();};
+for(const id of ['spheres','inner'])document.getElementById(id).onchange=draw;
+setInterval(()=>{if(document.getElementById('spin').checked&&!dragging){yaw+=0.006;draw();}},33);
+draw();
+</script></body></html>
