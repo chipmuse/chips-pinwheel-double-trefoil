@@ -118,6 +118,32 @@ the lower parts of the outer arcs. Circle counts so far: 3 leaves → 6,
 4 → 8, 5 → 15, 6 → 6.
 
 
+## Theorem: every number of leaves works
+
+![Pinwheel double-figures with 7 and 8 leaves](images/pinwheel-7-and-8-leaves.png)
+
+For every n there is an n-leaf pinwheel double-figure with the same sizes:
+outer tips at √3·R, inner tips at R, every arc radius R, shared arcs
+semicircles.
+
+*Proof.* Put n outer tips at distance √3·R from O, equally spaced by
+360°/n, and n inner tips at distance R, equally spaced and rotated so each
+outer tip T has an inner tip S exactly 90° away as seen from O (rotate the
+inner set by 90° modulo the spacing). Then |T − S|² = 3R² + R² = 4R², so
+TS is a diameter of a radius-R circle, and angle TOS = 90° puts O on that
+circle: the arc T–O–S is a semicircle, the shared arc. The outer leaf's
+other side is the radius-R arc O–T bulging the opposite way, the inner
+leaf's other side the radius-R arc O–S bulging the opposite way; both exist
+since the chords √3·R and R are shorter than 2R. Rotation by 360°/n maps
+the figure to itself, so all leaves are identical (outer width R, inner
+width (2−√3)R). Pairing S at +90° or −90° gives the two handednesses. ∎
+
+The arc centres form three rings of n points, offset 30°, −30° and 150°
+from the outer tips; the rings coincide exactly when their offset
+differences (60°, 120°, 180°) are multiples of 360°/n. Hence the number of
+distinct circles is n if 6 divides n, 2n if exactly one of 2, 3 divides n,
+and 3n otherwise (3 leaves → 6, 4 → 8, 5 → 15, 6 → 6, 7 → 21, 8 → 16).
+
 ## Licence
 
 Text and images: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
