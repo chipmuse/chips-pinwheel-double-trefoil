@@ -94,6 +94,20 @@ trefoils can never share an arc this way.
   (pure Python 3, no dependencies).
 - `images/` — the canonical figure and the two handednesses, PNG and SVG.
 
+## The four-leaf version, and any number of leaves
+
+![Four-leaf pinwheel double-quatrefoil](images/pinwheel-double-quatrefoil.png)
+
+The construction is not special to three leaves. Keep the same sizes —
+outer tips at √3·R, inner tips at R, every arc radius R, each shared arc a
+semicircle — and it works for any number of leaves n, provided the inner
+figure is rotated so that some outer–inner tip pair is exactly 90° apart
+as seen from O (the semicircle condition). For n = 3 that rotation is 30°;
+for n = 4 the leaf spacing is already 90°, so the inner quatrefoil points
+the same way as the outer one and each outer tip pairs with a neighbouring
+inner tip. The four-leaf figure has 12 arcs (4 shared + 4 outer + 4 inner)
+on 8 distinct circles.
+
 ## Licence
 
 Text and images: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
