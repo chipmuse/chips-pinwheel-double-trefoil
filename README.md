@@ -158,6 +158,20 @@ filling a disc of radius 2R. Individual leaves are no longer readable —
 spacing 3.6° against an outer leaf width of R — but every arc still has
 radius R and every shared arc is still a semicircle.
 
+## The 3D balls version (3 leaves)
+
+![3D solid trefoil, 3 outer and 3 inner leaves](images/pinwheel-3d-3-balls.png)
+
+The trefoil also exists with balls instead of circles. Each leaf becomes a
+solid lens: the intersection of two balls of radius R, pointed at O and at
+its tip (outer tips √3·R, inner tips R). Arcs become spherical cap
+surfaces, and each shared arc T–O–S is still a semicircle of radius R lying
+on a shared sphere that caps both an outer and an inner leaf. The 3-leaf
+figure uses the same six centres as the 2D joined circles, hence **6
+distinct spheres**. An interactive version you can rotate is in
+[`pinwheel-3d-3-balls-interactive.html`](pinwheel-3d-3-balls-interactive.html)
+(open it in a browser; drag to rotate, flip handedness, toggle the spheres).
+
 ## Licence
 
 Text and images: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
