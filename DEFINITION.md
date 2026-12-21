@@ -1,0 +1,56 @@
+# Chip's Pinwheel Double-Trefoil — Definition
+
+*Name and definition created 2026-12-21 in this chat for the rotated two-trefoil figure developed here: an inner trefoil rotated 30° relative to an outer trefoil, constructed so that each inner leaf's side arc OB is part of a single arc AB through the centre. The name "Chip's pinwheel double-trefoil" was coined in this conversation and adopted by Chip on 2026-12-21; it is not an established mathematical term, and no prior use of the name or published definition of this construction was found.*
+
+## Informal definition
+
+A **Chip's pinwheel double-trefoil** is a figure with 120° rotational symmetry made of nine circular arcs, all of the same radius, all passing through one centre point O. Three of the arcs are *shared*: each runs from an outer tip through O to an inner tip, supplying one side of an outer leaf and one side of an inner leaf at once. The outer three leaves form a trefoil, the inner three leaves form a smaller trefoil rotated 30° relative to it, and the whole figure has the swirling, chiral character of a pinwheel.
+
+## Formal construction
+
+Use coordinates with centre **O = (0, 0)**, y up. The figure is determined by one scale parameter, the inner tip distance **L_i** (canonical value 180); every arc then has radius **R = L_i**.
+
+### Points
+
+- Outer tips, at distance **L_o = √3 · L_i** from O (= 311.77 canonically), pointing up, down-right, and down-left:
+  - **E′ = (0, L_o)**
+  - **D = ( (√3/2)L_o, −L_o/2 )** = (270, −155.88) canonically
+  - **A = ( −(√3/2)L_o, −L_o/2 )** = (−270, −155.88) canonically
+- Inner tips, at distance **L_i** from O, rotated 30° clockwise from the outer directions:
+  - **E = ( L_i/2, (√3/2)L_i )** = (90, 155.88) canonically
+  - **B = ( L_i/2, −(√3/2)L_i )** = (90, −155.88) canonically
+  - **C = ( −L_i, 0 )** = (−180, 0) canonically
+
+Each outer tip direction is exactly 90° from the inner tip it is paired with below (A with B, D with E, E′ with C). This 90° pairing, with L_o = √3 L_i, is what makes the shared arcs possible.
+
+### Arcs
+
+Nine arcs, every one of radius R = L_i, every one passing through O:
+
+1. **Shared arcs (3, red).** The single circular arcs **A–O–B**, **D–O–E**, and **E′–O–C**, each the minor arc through its three named points. In particular, the inner side arc OB is genuinely part of arc AB. Each shared arc splits at O into:
+   - an outer segment (chord L_o, sagitta L_i/2 = 90 canonically), forming one side of an outer leaf, and
+   - an inner segment (chord L_i, sagitta L_i(1 − √3/2) ≈ 24.1 canonically), forming one side of an inner leaf.
+2. **Inner arcs (3, red).** The arcs **E–O–B**, **B–O–C**, and **C–O–E** through consecutive inner tips and O. Each splits at O into two inner segments, supplying the other side of two inner leaves. Together with the inner segments of the shared arcs, they bound three identical inner leaves, each of width 2·L_i(1 − √3/2) ≈ 48.2 — a true trefoil.
+3. **Outer arcs (3, blue).** One arc from O to each outer tip, chord L_o, sagitta L_i/2, bulging to the opposite side of the chord from that tip's shared-arc segment. Together with the outer segments of the shared arcs, they bound three identical outer leaves, each of width L_i (= 180 canonically) — a true trefoil, rotated 30° from the inner one.
+
+Colour (blue outer arcs, red shared and inner arcs) is presentational, not part of the geometry.
+
+### Why every radius equals L_i
+
+- Inner arcs: two inner tips at 120° as seen from O, both at distance L_i, so the circle through them and O has radius L_i.
+- Shared arcs: an outer tip at distance √3 L_i and an inner tip at distance L_i, at 90° as seen from O; the circle through them and O also has radius L_i.
+- Outer arcs: chord √3 L_i with sagitta L_i/2 gives radius ((√3 L_i/2)² + (L_i/2)²) / (2·L_i/2) = L_i.
+
+## Properties
+
+- **Symmetry.** The whole figure has 120° rotational symmetry about O and no mirror symmetry: it is chiral, like a pinwheel. Reflecting it gives the mirror figure, with the inner trefoil rotated 30° the other way; both handednesses are Chip's pinwheel double-trefoils.
+- **Two true trefoils.** Outer and inner leaves are each three identical leaves at 120°, but at different scales (leaf widths L_i and ≈0.268 L_i) and rotated 30° relative to each other, so the inner trefoil is not nested concentrically inside the outer leaves — its tips point into the gaps between outer leaves.
+- **Shared-arc condition.** This rotation is essential. If the two trefoils point the same way, requiring OB to be part of arc AB forces the outer and inner tip distances to be equal and the two trefoils to coincide; no distinct same-orientation pair exists.
+- **General family.** The 30° rotation is one member of a family: if δ is the angle at O between a paired outer and inner tip, shared arcs of radius L_i exist whenever L_o / L_i = 2·cos(δ − 60°). The canonical figure uses δ = 90°, giving L_o = √3 L_i; δ = 120° is the degenerate same-orientation case L_o = L_i; δ = 60° gives L_o = 2 L_i, where the outer leaves become full circles.
+- **Not a trifolium.** Neither trefoil is the rose curve r = a·cos 3θ; both are piecewise-circular-arc trefoils, and the combined figure is a coined construction, not a standard named curve.
+
+## Canonical instance
+
+L_i = 180, L_o = 180√3 ≈ 311.77, all nine arcs of radius 180.
+Outer tips E′ = (0, 311.77), D = (270, −155.88), A = (−270, −155.88);
+inner tips E = (90, 155.88), B = (90, −155.88), C = (−180, 0).
