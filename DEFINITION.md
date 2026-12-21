@@ -82,6 +82,34 @@ has reflection symmetry, precisely when n is even or divisible by 3.
 Hence n ≡ 3 (mod 6): 2 × 2 = 4; n even: 1 × 2 = 2; n coprime to 6:
 1 × 1 = 1.
 
+## Leaves, circles and balls: the counts
+
+Let n be the number of leaves (each leaf an outer + inner pair).
+
+- **Arcs:** always 3n (n shared + n outer + n inner).
+- **Distinct circles:** n if 6 divides n; 2n if exactly one of 2, 3
+  divides n; 3n if n is coprime to 6. The three centre rings are offset by
+  60°, 120°, 180°, and rings merge exactly when those offsets are multiples
+  of the leaf spacing 360°/n.
+- **Placements** inside one fixed set of joined circles: 4 if n ≡ 3 (mod 6),
+  2 if n is even, 1 if n is coprime to 6.
+- **Balls, leaves in a plane:** the sphere centres are exactly the circle
+  centres, so balls = circles, with 2n solid leaves. If the leaf axes leave
+  the plane the count changes with the symmetry chosen: the octahedral
+  version has 6 outer + 6 inner solid leaves on 12 spheres, not 6.
+
+| leaves n | arcs | circles = balls (planar) | placements |
+|---|---|---|---|
+| 1 | 3 | 3 | 1 |
+| 2 | 6 | 4 | 2 |
+| 3 | 9 | 6 | 4 |
+| 4 | 12 | 8 | 2 |
+| 5 | 15 | 15 | 1 |
+| 6 | 18 | 6 | 2 |
+| 7 | 21 | 21 | 1 |
+| 8 | 24 | 16 | 2 |
+| 100 | 300 | 200 | 2 |
+
 ## Theorem: exactly two on a given trefoil
 
 **Claim.** On a given outer arc-trefoil, there are exactly two Chip's
