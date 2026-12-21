@@ -117,7 +117,13 @@ The arc centres form three rings of n points, offset 30°, −30° and 150°
 from the outer tips; the rings coincide exactly when their offset
 differences (60°, 120°, 180°) are multiples of 360°/n. Hence the number of
 distinct circles is n if 6 divides n, 2n if exactly one of 2, 3 divides n,
-and 3n otherwise (3 leaves → 6, 4 → 8, 5 → 15, 6 → 6, 7 → 21, 8 → 16).
+and 3n otherwise (1 leaf → 3, 2 → 4, 3 → 6, 4 → 8, 5 → 15, 6 → 6, 7 → 21, 8 → 16).
+
+![Pinwheel double-figures with 1 and 2 leaves](images/pinwheel-1-and-2-leaves.png)
+
+The smallest cases work too: n = 1 is a single outer leaf with a single
+inner leaf at 90° to it (3 arcs, 3 circles), and n = 2 has outer leaves
+up/down with inner leaves left/right (6 arcs, 4 circles).
 
 ## Canonical instance
 
