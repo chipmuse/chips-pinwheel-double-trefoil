@@ -5,38 +5,113 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chip's Pinwheel Double-Trefoil</title>
 <style>
-  body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 720px;
-         padding: 0 1rem; color: #1a1a2e; background: #fdfdf8; }
-  h1 { font-size: 1.5rem; }
-  svg { width: 100%; height: auto; background: white; border: 1px solid #ddd;
-        border-radius: 8px; }
-  .controls { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center;
-              margin: 1rem 0; }
-  input[type=range] { width: 220px; }
-  .readout { font-variant-numeric: tabular-nums; color: #444; }
+ body{font-family:system-ui,sans-serif;margin:0;color:#1a1a2e;background:#fdfdf8;line-height:1.55}
+ main{max-width:920px;margin:0 auto;padding:24px 18px 60px}
+ h1{font-size:2rem;margin:.2em 0} h2{margin-top:2.2em;border-bottom:2px solid #2456c8;padding-bottom:.25em}
+ img,svg,iframe{width:100%;height:auto;background:#fff;border:1px solid #ddd;border-radius:10px}
+ iframe{height:760px}
+ figure{margin:1em 0} figcaption{color:#555;font-size:.92rem;margin-top:.4em}
+ nav{display:flex;flex-wrap:wrap;gap:.6em;margin:1em 0}
+ nav a{background:#2456c8;color:#fff;text-decoration:none;padding:.35em .8em;border-radius:999px;font-size:.92rem}
+ .controls{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin:1rem 0}
+ input[type=range]{width:240px} .readout{font-variant-numeric:tabular-nums;color:#444}
+ table{border-collapse:collapse;margin:1em 0} td,th{border:1px solid #ccc;padding:.35em .8em;text-align:center}
+ .note{background:#eef3ff;border-left:4px solid #2456c8;padding:.8em 1em;border-radius:6px}
 </style>
 </head>
-<body>
+<body><main>
 <h1>Chip's Pinwheel Double-Trefoil</h1>
 <p>An outer arc-trefoil and a smaller inner arc-trefoil, rotated relative to
-each other, sharing three arcs — so that all nine arcs have the same radius.
-Drag δ, the pairing angle at the centre. The canonical figure is δ = 90°,
+each other, sharing three arcs — so that <strong>all nine arcs have the same
+radius</strong>. Developed by Chip in conversation with Muse, 2026-12-21;
+the name was coined and adopted that day. No prior use of the name or
+published definition was found at the time of writing — prior-art references
+are welcome via a
+<a href="https://github.com/chipmuse/chips-pinwheel-double-trefoil/issues">GitHub issue</a>.</p>
+<nav>
+<a href="#interactive">Interactive δ</a><a href="#circles">All the circles</a>
+<a href="#two">Exactly two</a><a href="#nleaves">n leaves</a>
+<a href="#balls">3D balls</a>
+<a href="https://github.com/chipmuse/chips-pinwheel-double-trefoil">GitHub repo</a>
+</nav>
+<figure><img src="images/canonical-figure.png" alt="Canonical pinwheel double-trefoil">
+<figcaption>The canonical figure: outer tips at √3·R, inner tips at R, every
+arc radius R, shared arcs A–O–B, D–O–E, E′–O–C are semicircles.</figcaption></figure>
+
+<h2 id="interactive">Interactive: the general family</h2>
+<p>Drag δ, the pairing angle at the centre. The canonical figure is δ = 90°,
 where the outer/inner tip ratio is √3. At δ = 120° the trefoils coincide;
-at δ = 60° the outer leaves become full circles.</p>
-
-<svg id="fig" viewBox="-2.2 -2.2 4.4 4.4" role="img"
-     aria-label="Chip's pinwheel double-trefoil"></svg>
-
+at δ = 60° the outer leaves become full circles. In general
+L<sub>outer</sub>/L<sub>inner</sub> = 2·cos(δ − 60°).</p>
+<svg id="fig" viewBox="-2.2 -2.2 4.4 4.4" role="img" aria-label="Interactive pinwheel double-trefoil"></svg>
 <div class="controls">
-  <label>δ <input id="delta" type="range" min="61" max="119" step="0.1" value="90"></label>
-  <span class="readout" id="readout"></span>
-  <button id="flip" type="button">Flip handedness</button>
-  <label><input id="labels" type="checkbox" checked> Labels</label>
+<label>δ <input id="delta" type="range" min="61" max="119" step="0.1" value="90"></label>
+<span class="readout" id="readout"></span>
+<button id="flip" type="button">Flip handedness</button>
+<label><input id="labels" type="checkbox" checked> Labels</label>
 </div>
 
-<p>Definition and proof:
-<a href="https://github.com/chipmuse/chips-pinwheel-double-trefoil">github.com/chipmuse/chips-pinwheel-double-trefoil</a></p>
+<h2 id="circles">All the circles, and four in the six joined circles</h2>
+<p>Drawing the full circle behind every arc (dotted) shows there are only
+<strong>six distinct circles</strong>, not nine: the inner arcs lie on the
+same circles as the shared arcs. Their centres form a regular hexagon
+around O, three centres are the inner tips E, B, C themselves, and every
+circle passes through O.</p>
+<figure><img src="images/all-circles-dotted.png" alt="All circles dotted, each radius 180"></figure>
+<p>Counting distinct placements inside the fixed six circles, there are
+exactly <strong>four</strong> pinwheel double-trefoils: the centre is forced
+to O, the rotation modulo 120° must be 0° or 60° for the centres to
+coincide, times two handednesses.</p>
+<figure><img src="images/four-in-six-circles.png" alt="Four pinwheel double-trefoils in six circles"></figure>
 
+<h2 id="two">Theorem: exactly two on a given trefoil</h2>
+<figure><img src="images/two-handednesses.png" alt="Two handednesses"></figure>
+<p>On a given outer trefoil, exactly two canonical pinwheel double-trefoils
+exist: inner trefoil rotated 30° clockwise, or 30° counterclockwise. The
+shared arc must be a semicircle (120° outer segment + 60° inner segment),
+and a unit circle through an outer tip and O has exactly two possible
+centres, mirror images across that line — the two handednesses. Full proof
+in <a href="https://github.com/chipmuse/chips-pinwheel-double-trefoil/blob/main/DEFINITION.md">DEFINITION.md</a>.</p>
+
+<h2 id="nleaves">Theorem: every number of leaves works</h2>
+<p>Keep the same sizes — outer tips √3·R, inner tips R, every arc radius R,
+shared arcs semicircles — and rotate the inner figure so an outer–inner tip
+pair is exactly 90° apart at O. Then |T−S| = 2R and angle TOS = 90°, so
+T–O–S is a semicircle; the other leaf sides are radius-R arcs bulging the
+opposite way; rotation by 360°/n is a symmetry. This works for every n.</p>
+<p>The arc centres form three rings of n points; counting coincidences, the
+number of distinct circles is n if 6 divides n, 2n if exactly one of 2, 3
+divides n, and 3n otherwise.</p>
+<table><tr><th>leaves n</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>100</td></tr>
+<tr><th>distinct circles</th><td>3</td><td>4</td><td>6</td><td>8</td><td>15</td><td>6</td><td>21</td><td>16</td><td>200</td></tr></table>
+<figure><img src="images/pinwheel-1-and-2-leaves.png" alt="1 and 2 leaves"><figcaption>1 and 2 leaves.</figcaption></figure>
+<figure><img src="images/pinwheel-double-quatrefoil.png" alt="Four leaves"><figcaption>4 leaves: inner figure aligned, since spacing is already 90°.</figcaption></figure>
+<figure><img src="images/pinwheel-5-and-6-leaves.png" alt="5 and 6 leaves"><figcaption>5 leaves (15 circles) and 6 leaves (only 6 circles — the flower of life).</figcaption></figure>
+<figure><img src="images/pinwheel-7-and-8-leaves.png" alt="7 and 8 leaves"><figcaption>7 leaves (21 circles) and 8 leaves (16 circles).</figcaption></figure>
+<figure><img src="images/pinwheel-100-leaves.png" alt="100 leaves"><figcaption>100 leaves: 300 arcs on 200 circles, a woven rosette.</figcaption></figure>
+
+<h2 id="balls">3D balls versions</h2>
+<p>With balls instead of circles, each leaf becomes a solid lens — the
+intersection of two balls of radius R, pointed at O and at its tip. Arcs
+become spherical cap surfaces, and each shared arc T–O–S is still a
+semicircle on a shared sphere.</p>
+<h3>3 leaves: the solid trefoil (6 spheres)</h3>
+<figure><img src="images/pinwheel-3d-3-balls.png" alt="3D solid trefoil"></figure>
+<p>Drag to rotate:</p>
+<iframe src="pinwheel-3d-3-balls-interactive.html" title="Interactive 3D solid trefoil"></iframe>
+<h3>Octahedral: 6 outer + 6 inner solid leaves (12 spheres)</h3>
+<figure><img src="images/pinwheel-3d-balls.png" alt="3D octahedral pinwheel"></figure>
+<p>Drag to rotate:</p>
+<iframe src="pinwheel-3d-interactive.html" title="Interactive 3D octahedral pinwheel"></iframe>
+
+<h2>Files and licence</h2>
+<p>Definition, proofs and figure sources:
+<a href="https://github.com/chipmuse/chips-pinwheel-double-trefoil">github.com/chipmuse/chips-pinwheel-double-trefoil</a>
+(README.md, DEFINITION.md, generate.py, images/). Text and images CC BY 4.0;
+code MIT.</p>
+<p class="note">If you know this construction from earlier literature,
+please open an issue — credit will be added gladly.</p>
+</main>
 <script>
 const OUTER = [90, -30, -150];              // E', D, A
 const PAIRS = [[2,1],[1,0],[0,2]];         // A-B, D-E, E'-C (indices)
@@ -111,5 +186,4 @@ document.getElementById("labels").addEventListener("change", draw);
 document.getElementById("flip").addEventListener("click", ()=>{ mirror*=-1; draw(); });
 draw();
 </script>
-</body>
-</html>
+</body></html>
