@@ -108,6 +108,16 @@ the same way as the outer one and each outer tip pairs with a neighbouring
 inner tip. The four-leaf figure has 12 arcs (4 shared + 4 outer + 4 inner)
 on 8 distinct circles.
 
+![Pinwheel double-figures with 5 and 6 leaves](images/pinwheel-5-and-6-leaves.png)
+
+For n = 5 the inner figure is rotated 18° and the 15 arcs lie on 15
+distinct circles. For n = 6 the inner figure is rotated 30° and the 18 arcs
+collapse onto just 6 distinct circles — the same six joined circles as the
+trefoil, the flower-of-life pattern, with the inner arcs coinciding with
+the lower parts of the outer arcs. Circle counts so far: 3 leaves → 6,
+4 → 8, 5 → 15, 6 → 6.
+
+
 ## Licence
 
 Text and images: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
