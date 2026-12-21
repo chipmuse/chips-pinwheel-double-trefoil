@@ -150,6 +150,14 @@ The smallest cases work too: n = 1 is a single outer leaf with a single
 inner leaf at 90° to it (3 arcs, 3 circles), and n = 2 has outer leaves
 up/down with inner leaves left/right (6 arcs, 4 circles).
 
+![Pinwheel double-figure with 100 leaves](images/pinwheel-100-leaves.png)
+
+At n = 100 the figure is a woven rosette: 300 arcs on 200 distinct
+circles (2n, since 100 is even but not divisible by 3), the full circles
+filling a disc of radius 2R. Individual leaves are no longer readable —
+spacing 3.6° against an outer leaf width of R — but every arc still has
+radius R and every shared arc is still a semicircle.
+
 ## Licence
 
 Text and images: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
