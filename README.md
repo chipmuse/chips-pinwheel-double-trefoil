@@ -89,6 +89,18 @@ have no reflection symmetry — the mirror needs a different set of 15
 circles. For n = 4 and n = 6 the two handednesses draw the same arcs and
 differ only in which arcs are the shared semicircles.
 
+In general, the number of placements in one fixed set of joined circles is
+**4 if n ≡ 3 (mod 6), 2 if n is even, and 1 if n is coprime to 6**. The
+count factors as (extra rotations) × (handednesses available). The centres
+sit at angles offset 30°, −30°, 150° from the outer tips, repeated every
+360°/n. When n ≡ 3 (mod 6) the 2n centres form a regular 2n-gon, whose
+symmetry is finer than the leaf spacing, giving one extra rotation by half
+a spacing; otherwise the centre set's rotational symmetry is exactly
+n-fold. The mirror figure fits the same circles exactly when the centre set
+has reflection symmetry, precisely when n is even or divisible by 3.
+Hence n ≡ 3 (mod 6): 2 × 2 = 4; n even: 1 × 2 = 2; n coprime to 6:
+1 × 1 = 1.
+
 ## Exactly two on a given trefoil
 
 On a given outer trefoil there are exactly two Chip's pinwheel
