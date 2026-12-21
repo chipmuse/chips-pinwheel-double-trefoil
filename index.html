@@ -30,7 +30,7 @@ are welcome via a
 <a href="https://github.com/chipmuse/chips-pinwheel-double-trefoil/issues">GitHub issue</a>.</p>
 <nav>
 <a href="#interactive">Interactive δ</a><a href="#circles">All the circles</a>
-<a href="#counting">Counting placements</a><a href="#two">Exactly two</a><a href="#nleaves">n leaves</a>
+<a href="#counting">Counting placements</a><a href="#counts">Counts</a><a href="#two">Exactly two</a><a href="#nleaves">n leaves</a>
 <a href="#balls">3D balls</a>
 <a href="https://github.com/chipmuse/chips-pinwheel-double-trefoil">GitHub repo</a>
 </nav>
@@ -96,6 +96,32 @@ one extra rotation by half a spacing; otherwise the centre set's rotational
 symmetry is exactly n-fold. The mirror figure fits the same circles exactly
 when n is even or divisible by 3. Hence 2 × 2 = 4, 1 × 2 = 2, or 1 × 1 = 1.</p>
 <figure><img src="images/pinwheel-count-4-5-6-leaves.png" alt="4, 5 and 6 leaves, both handednesses"></figure>
+<h2 id="counts">Leaves, circles and balls: the counts</h2>
+<p>Let n be the number of leaves (each leaf an outer + inner pair).</p>
+<ul>
+<li><strong>Arcs:</strong> always 3n (n shared + n outer + n inner).</li>
+<li><strong>Distinct circles:</strong> n if 6 divides n; 2n if exactly one
+of 2, 3 divides n; 3n if n is coprime to 6. The three centre rings are
+offset by 60°, 120°, 180°, and rings merge exactly when those offsets are
+multiples of the leaf spacing 360°/n.</li>
+<li><strong>Placements</strong> inside one fixed set of joined circles:
+4 if n ≡ 3 (mod 6), 2 if n is even, 1 if n is coprime to 6.</li>
+<li><strong>Balls, leaves in a plane:</strong> the sphere centres are
+exactly the circle centres, so balls = circles, with 2n solid leaves. If
+the leaf axes leave the plane the count changes with the symmetry chosen:
+the octahedral version has 6 outer + 6 inner solid leaves on 12 spheres,
+not 6.</li>
+</ul>
+<table><tr><th>leaves n</th><th>arcs</th><th>circles = balls (planar)</th><th>placements</th></tr>
+<tr><td>1</td><td>3</td><td>3</td><td>1</td></tr>
+<tr><td>2</td><td>6</td><td>4</td><td>2</td></tr>
+<tr><td>3</td><td>9</td><td>6</td><td>4</td></tr>
+<tr><td>4</td><td>12</td><td>8</td><td>2</td></tr>
+<tr><td>5</td><td>15</td><td>15</td><td>1</td></tr>
+<tr><td>6</td><td>18</td><td>6</td><td>2</td></tr>
+<tr><td>7</td><td>21</td><td>21</td><td>1</td></tr>
+<tr><td>8</td><td>24</td><td>16</td><td>2</td></tr>
+<tr><td>100</td><td>300</td><td>200</td><td>2</td></tr></table>
 <h2 id="two">Theorem: exactly two on a given trefoil</h2>
 <figure><img src="images/two-handednesses.png" alt="Two handednesses"></figure>
 <p>On a given outer trefoil, exactly two canonical pinwheel double-trefoils
