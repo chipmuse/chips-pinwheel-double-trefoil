@@ -35,6 +35,18 @@ happens:
 
 The figure has 120° rotational symmetry about O and no mirror symmetry.
 
+## Exactly two on a given trefoil
+
+On a given outer trefoil there are exactly two Chip's pinwheel
+double-trefoils, mirror images of each other. Sketch: the inner size is
+forced (tip distance = arc radius = outer tip distance / √3). A shared arc
+A–O–B joins an outer leaf side (chord √3, subtending 120° on the unit
+shared circle) to an inner leaf side (chord 1, subtending 60°), so it is a
+semicircle and AB is a diameter. The shared circle's centre is at distance
+1 from both A and O — exactly two such points, mirror images across line
+AO — and B is the antipode of A, giving exactly two possible inner
+trefoils. Full proof in [`DEFINITION.md`](DEFINITION.md).
+
 ## The general family
 
 Let δ be the angle at O between a paired outer tip and inner tip. Shared
