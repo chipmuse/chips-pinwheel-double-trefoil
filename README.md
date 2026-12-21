@@ -72,6 +72,23 @@ coincide with the hexagon's centres at multiples of 60°, so φ = 0° or 60°.
 Hence 2 handednesses × 2 rotations = 4: two on one outer trefoil, and the
 same pair rotated 60° on the other outer trefoil the circles contain.
 
+## How many in the joined circles? 4, 5 and 6 leaves
+
+![4, 5 and 6 leaves, both handednesses](images/pinwheel-count-4-5-6-leaves.png)
+
+Counting placements inside one fixed set of joined circles: the trefoil
+gives 4, but **4 leaves give 2, 5 leaves give 1, and 6 leaves give 2**.
+A figure in the fixed circles must use all of them, so its centre is forced
+to O, and its rotation must map the circle-centre set onto itself. For
+n = 3 the centres form a hexagon with 60° symmetry while the figure repeats
+every 120°, giving an extra rotation (0° and 60°) × 2 handednesses = 4.
+For n = 4, 5, 6 the centre set's rotational symmetry exactly matches the
+leaf spacing, so no extra rotation exists; only handedness remains, and for
+n = 5 even the mirror image falls outside the set, because those 15 centres
+have no reflection symmetry — the mirror needs a different set of 15
+circles. For n = 4 and n = 6 the two handednesses draw the same arcs and
+differ only in which arcs are the shared semicircles.
+
 ## Exactly two on a given trefoil
 
 On a given outer trefoil there are exactly two Chip's pinwheel
