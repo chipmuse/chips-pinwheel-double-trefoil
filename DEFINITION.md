@@ -49,6 +49,46 @@ Colour (blue outer arcs, red shared and inner arcs) is presentational, not part 
 - **General family.** The 30° rotation is one member of a family: if δ is the angle at O between a paired outer and inner tip, shared arcs of radius L_i exist whenever L_o / L_i = 2·cos(δ − 60°). The canonical figure uses δ = 90°, giving L_o = √3 L_i; δ = 120° is the degenerate same-orientation case L_o = L_i; δ = 60° gives L_o = 2 L_i, where the outer leaves become full circles.
 - **Not a trifolium.** Neither trefoil is the rose curve r = a·cos 3θ; both are piecewise-circular-arc trefoils, and the combined figure is a coined construction, not a standard named curve.
 
+## Theorem: exactly two on a given trefoil
+
+**Claim.** On a given outer arc-trefoil, there are exactly two Chip's
+pinwheel double-trefoils: the inner trefoil rotated 30° clockwise, and its
+mirror image rotated 30° counterclockwise.
+
+**Proof.** Fix the outer trefoil, centre O, tip distance L_o. Its leaf arcs
+have some radius R, and chord L_o with sagitta R/2 forces L_o = √3·R. The
+inner trefoil's arcs have radius equal to its tip distance L_i, and since
+all nine arcs share radius R, L_i = R: the inner trefoil's size is forced,
+and only its rotation is free. Scale so R = 1; outer tips are at distance
+√3 from O, inner tips at distance 1.
+
+Take an outer tip A and the inner tip B paired with it, so A–O–B is a
+single arc of a unit circle with O in its interior.
+
+- The segment A–O is a side of an outer leaf: chord √3 on a unit circle,
+  subtending 120° at that circle's centre.
+- The segment O–B is a side of an inner leaf: chord 1 on a unit circle,
+  subtending 60°.
+- The segments meet only at O and do not overlap, so the arc A–O–B
+  subtends 120° + 60° = 180°: it is a semicircle, and AB is a diameter.
+  (By Thales, angle AOB = 90°, which is why the inner trefoil is rotated
+  30° relative to the outer.)
+
+The shared circle has radius 1 and passes through A and O with |AO| = √3,
+so its centre P is at distance 1 from both A and O. There are exactly two
+such points P, mirror images across the line AO. Since AB is a diameter,
+B is the antipode of A with respect to P, so each choice of P gives one
+possible position for B — two positions in total.
+
+By 120° rotational symmetry the other inner tips are B rotated by 120° and
+240°, so each choice determines the whole inner trefoil: one gives the
+30° clockwise figure, the other its mirror image. Both occur, so there are
+exactly two. ∎
+
+In one line: the shared arc must be a semicircle (120° + 60°), and a unit
+circle through A and O can sit on only two sides of the line AO — those
+two sides are the two handednesses.
+
 ## Canonical instance
 
 L_i = 180, L_o = 180√3 ≈ 311.77, all nine arcs of radius 180.
