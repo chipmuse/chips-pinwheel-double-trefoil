@@ -7,13 +7,18 @@
  h1{font-size:19px;margin:0 0 4px} p{margin:0 0 10px;color:#555;font-size:14px}
  #wrap{max-width:860px;margin:0 auto}
  canvas{width:100%;height:auto;display:block;background:#fdfdfd;border:1px solid #ddd;border-radius:10px;touch-action:none;cursor:grab}
+ canvas:focus-visible{outline:2px solid #2456c8;outline-offset:2px}
  canvas:active{cursor:grabbing}
  .row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:10px 0;font-size:14px}
  button{font-size:14px;padding:6px 12px;border-radius:8px;border:1px solid #bbb;background:#f6f6f6;cursor:pointer}
+ .keyboard-hint{color:#555;font-size:13px;margin:8px 0}
+ .sr-status{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 </style></head><body><div id="wrap">
 <h1>Chip's pinwheel double-figure — 3D balls (octahedral)</h1>
 <p>Drag to rotate, scroll or pinch to zoom. Blue: 6 outer solid leaves (tips √3·180). Red: 6 inner solid leaves (tips 180). Black: shared semicircles. Every sphere radius 180, 12 distinct spheres.</p>
-<canvas id="cv" width="860" height="640"></canvas>
+<canvas id="cv" width="860" height="640" tabindex="0" role="group" aria-roledescription="3D viewer" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight + - = Home" aria-label="Interactive octahedral 3D pinwheel with 12 spheres: arrow keys rotate, plus and minus zoom, and Home resets the view"></canvas>
+<p class="keyboard-hint">Keyboard: arrow keys rotate, + or = zoom in, - zoom out, Home resets.</p>
+<div id="viewer-status" class="sr-status" aria-live="polite" aria-atomic="true"></div>
 <div class="row">
  <button id="flip">Flip handedness</button>
  <button id="reset">Reset view</button>
@@ -26,6 +31,10 @@
 const R=180, SQ3=Math.sqrt(3);
 let handed=1, yaw=-0.9, pitch=0.42, zoom=1.0, dragging=false, lx=0, ly=0;
 const cv=document.getElementById('cv'), ctx=cv.getContext('2d');
+const status=document.getElementById('viewer-status');
+let zoomBucket=Math.round(zoom*5)/5;
+function announce(message){ status.textContent=message; }
+function pauseAutoRotateForKeyboard(){ document.getElementById('spin').checked=false; }
 function add(a,b){return [a[0]+b[0],a[1]+b[1],a[2]+b[2]]}
 function sub(a,b){return [a[0]-b[0],a[1]-b[1],a[2]-b[2]]}
 function mul(a,s){return [a[0]*s,a[1]*s,a[2]*s]}
@@ -122,8 +131,45 @@ cv.addEventListener('pointermove',e=>{if(!dragging)return;
 cv.addEventListener('pointerup',()=>dragging=false);
 cv.addEventListener('wheel',e=>{e.preventDefault();
   zoom=Math.max(0.4,Math.min(2.6,zoom*(e.deltaY<0?1.08:0.93)));draw();},{passive:false});
-document.getElementById('flip').onclick=()=>{handed*=-1;draw();};
-document.getElementById('reset').onclick=()=>{yaw=-0.9;pitch=0.42;zoom=1;draw();};
+cv.addEventListener('keydown',e=>{
+  let handled=true;
+  if(e.key==='ArrowLeft') yaw-=0.08;
+  else if(e.key==='ArrowRight') yaw+=0.08;
+  else if(e.key==='ArrowUp') pitch-=0.08;
+  else if(e.key==='ArrowDown') pitch+=0.08;
+  else if(e.key==='+' || e.key==='=') zoom=Math.min(2.6,zoom*1.08);
+  else if(e.key==='-') zoom=Math.max(0.4,zoom*0.93);
+  else if(e.key==='Home'){
+    e.preventDefault();
+    yaw=-0.9;
+    pitch=0.42;
+    zoom=1.0;
+    zoomBucket=Math.round(zoom*5)/5;
+    document.getElementById('spin').checked=false;
+    draw();
+    announce('View reset.');
+  }
+  else handled=false;
+  if(handled && e.key!=='Home'){
+    e.preventDefault();
+    pitch=Math.max(-1.5,Math.min(1.5,pitch));
+    pauseAutoRotateForKeyboard();
+    draw();
+    if(e.key==='+' || e.key==='=' || e.key==='-'){
+      if(zoom===0.4) announce('Zoom minimum reached.');
+      else if(zoom===2.6) announce('Zoom maximum reached.');
+      else{
+        const nextBucket=Math.round(zoom*5)/5;
+        if(nextBucket!==zoomBucket){
+          zoomBucket=nextBucket;
+          announce(`Zoom ${zoom.toFixed(1)}.`);
+        }
+      }
+    }
+  }
+});
+document.getElementById('flip').onclick=()=>{handed*=-1;draw();announce('Handedness flipped.');};
+document.getElementById('reset').onclick=()=>{yaw=-0.9;pitch=0.42;zoom=1;zoomBucket=1;draw();announce('View reset.');};
 for(const id of ['spheres','inner'])document.getElementById(id).onchange=draw;
 setInterval(()=>{if(document.getElementById('spin').checked&&!dragging){yaw+=0.006;draw();}},33);
 draw();
